@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { addToCart } from '../stores/cart.js'
 
 defineProps({
   id: Number,
@@ -8,18 +9,30 @@ defineProps({
   originalPrice: Number,
   image: String,
   rating: Number,
-  reviews: Number
+  reviews: Number,
+  badge: String
 })
 
 const isHovered = ref(false)
 const isFavorite = ref(false)
+const showAddedNotification = ref(false)
 
 const toggleFavorite = () => {
   isFavorite.value = !isFavorite.value
 }
 
-const addToCart = () => {
-  alert(`Added "${this.$props.name}" to cart!`)
+const handleAddToCart = () => {
+  const product = {
+    id: this.$props.id,
+    name: this.$props.name,
+    price: this.$props.price,
+    image: this.$props.image
+  }
+  addToCart(product)
+  showAddedNotification.value = true
+  setTimeout(() => {
+    showAddedNotification.value = false
+  }, 2000)
 }
 </script>
 
@@ -40,8 +53,8 @@ const addToCart = () => {
         ♡
       </button>
 
-      <div v-if="originalPrice > price" class="discount-badge">
-        -{{ Math.round(((originalPrice - price) / originalPrice) * 100) }}%
+      <div v-if="badge" class="badge" :class="badge">
+        {{ badge === 'sale' ? '-' + Math.round(((originalPrice - price) / originalPrice) * 100) + '%' : badge }}
       </div>
 
       <div class="product-overlay" v-if="isHovered">
@@ -62,9 +75,15 @@ const addToCart = () => {
         <span v-if="originalPrice > price" class="original-price">${{ originalPrice.toFixed(2) }}</span>
       </div>
 
-      <button class="add-to-cart-btn" @click="addToCart">
+      <button class="add-to-cart-btn" @click="handleAddToCart">
         Add to Cart
       </button>
+
+      <transition name="fade">
+        <div v-if="showAddedNotification" class="added-notification">
+          ✓ Added to cart!
+        </div>
+      </transition>
     </div>
   </div>
 </template>
@@ -73,17 +92,18 @@ const addToCart = () => {
 .product-card {
   background: rgba(76, 34, 130, 0.3);
   border: 1px solid rgba(184, 160, 212, 0.2);
-  border-radius: var(--radius-lg);
+  border-radius: 12px;
   overflow: hidden;
   transition: all var(--transition-normal);
   cursor: pointer;
+  position: relative;
 }
 
 .product-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(184, 160, 212, 0.5);
-  background: rgba(76, 34, 130, 0.4);
-  box-shadow: 0 12px 40px rgba(74, 29, 127, 0.3);
+  transform: translateY(-12px);
+  border-color: rgba(0, 212, 255, 0.4);
+  background: rgba(76, 34, 130, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 212, 255, 0.2);
 }
 
 .product-image-wrapper {
@@ -102,48 +122,73 @@ const addToCart = () => {
 }
 
 .product-card:hover .product-image {
-  transform: scale(1.1);
+  transform: scale(1.15);
 }
 
 .favorite-btn {
   position: absolute;
   top: var(--spacing-md);
   right: var(--spacing-md);
-  background: white;
-  border: 2px solid white;
-  color: var(--primary-main);
-  width: 40px;
-  height: 40px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid rgba(0, 212, 255, 0.3);
+  color: #ff006e;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   transition: all var(--transition-normal);
   z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .favorite-btn:hover {
-  transform: scale(1.1);
-  background: var(--primary-light);
+  transform: scale(1.15);
+  background: #ff006e;
   color: white;
-  border-color: var(--primary-light);
+  border-color: #ff006e;
 }
 
 .favorite-btn.active {
-  background: var(--primary-light);
+  background: #ff006e;
   color: white;
-  border-color: var(--primary-light);
+  border-color: #ff006e;
+  animation: heartBeat 0.5s ease;
 }
 
-.discount-badge {
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.3); }
+  50% { transform: scale(1.1); }
+}
+
+.badge {
   position: absolute;
   top: var(--spacing-md);
   left: var(--spacing-md);
-  background: #ff6b6b;
   color: white;
   padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-md);
+  border-radius: 6px;
   font-weight: 700;
   font-size: 0.85rem;
+  backdrop-filter: blur(10px);
+}
+
+.badge.sale {
+  background: linear-gradient(135deg, #ff006e 0%, #ff3a44 100%);
+  box-shadow: 0 4px 12px rgba(255, 0, 110, 0.4);
+}
+
+.badge.hot {
+  background: linear-gradient(135deg, #ffa500 0%, #ff6b00 100%);
+  box-shadow: 0 4px 12px rgba(255, 165, 0, 0.4);
+}
+
+.badge.new {
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  box-shadow: 0 4px 12px rgba(0, 212, 255, 0.4);
 }
 
 .product-overlay {
@@ -152,36 +197,34 @@ const addToCart = () => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(42, 26, 69, 0.85);
+  background: rgba(42, 13, 69, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
   animation: fadeIn var(--transition-normal);
+  backdrop-filter: blur(5px);
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .quick-view-btn {
-  background: white;
-  color: var(--primary-main);
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  color: #1a0d2e;
   border: none;
   padding: var(--spacing-md) var(--spacing-xl);
-  border-radius: var(--radius-md);
-  font-weight: 600;
+  border-radius: 6px;
+  font-weight: 700;
   cursor: pointer;
   transition: all var(--transition-normal);
+  box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
 }
 
 .quick-view-btn:hover {
-  transform: scale(1.05);
-  box-shadow: var(--shadow-lg);
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(0, 212, 255, 0.6);
 }
 
 .product-info {
@@ -189,7 +232,7 @@ const addToCart = () => {
 }
 
 .product-name {
-  font-size: 0.95rem;
+  font-size: 1rem;
   margin-bottom: var(--spacing-sm);
   color: white;
   height: 2.2em;
@@ -224,9 +267,12 @@ const addToCart = () => {
 }
 
 .current-price {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  color: white;
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .original-price {
@@ -239,21 +285,57 @@ const addToCart = () => {
   width: 100%;
   background: linear-gradient(135deg, #6b5b95 0%, #7a6ba5 100%);
   color: white;
-  border: none;
+  border: 1px solid rgba(0, 212, 255, 0.3);
   padding: var(--spacing-md);
-  border-radius: var(--radius-md);
+  border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-normal);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .add-to-cart-btn:hover {
   transform: translateY(-2px);
+  border-color: rgba(0, 212, 255, 0.6);
   box-shadow: 0 8px 20px rgba(107, 91, 149, 0.4);
+  background: linear-gradient(135deg, #7a6ba5 0%, #8a7bb5 100%);
 }
 
 .add-to-cart-btn:active {
   transform: translateY(0);
+}
+
+.added-notification {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  color: #1a0d2e;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  animation: slideUp 0.3s ease;
+  white-space: nowrap;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
 }
 </style>

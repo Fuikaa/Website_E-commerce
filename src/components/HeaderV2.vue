@@ -1,0 +1,567 @@
+<script setup>
+import { ref } from 'vue'
+import { cartItems, isCartOpen, cartCount, cartTotal, removeFromCart, updateQuantity } from '../stores/cart.js'
+
+const searchQuery = ref('')
+const selectedCategory = ref('All')
+const isMenuOpen = ref(false)
+
+const categories = ['All', 'Gaming', 'Audio', 'Accessories', 'Keyboards', 'Mice']
+
+const toggleMenu = () => {
+  isMenuOpen.value = !isMenuOpen.value
+}
+
+const toggleCart = () => {
+  isCartOpen.value = !isCartOpen.value
+}
+</script>
+
+<template>
+  <header class="header">
+    <div class="header-container">
+      <div class="logo-section">
+        <h1 class="logo">⚡ VoxStore</h1>
+      </div>
+
+      <nav class="nav-menu" :class="{ active: isMenuOpen }">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">Shop</a>
+        <a href="#" class="nav-link">Deals</a>
+      </nav>
+
+      <select v-model="selectedCategory" class="category-select">
+            <option v-for="cat in categories" :key="cat" :value="cat">{{ cat }}</option>
+        </select>
+
+      <div class="header-center">
+        <div class="search-bar">
+          <input 
+            v-model="searchQuery" 
+            type="text" 
+            placeholder="Search products..."
+            class="search-input"
+          >
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <a href="#" class="auth-link">Login</a>
+        <a href="#" class="auth-link sign-up">Sign Up</a>
+        <button class="cart-btn" @click="toggleCart">
+          🛒
+          <span v-if="cartCount > 0" class="cart-badge">{{ cartCount }}</span>
+        </button>
+      </div>
+
+      <button class="menu-toggle" @click="toggleMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <transition name="slide">
+      <div v-if="isCartOpen" class="cart-sidebar">
+        <div class="cart-header">
+          <h3>Shopping Cart</h3>
+          <button class="close-btn" @click="toggleCart">✕</button>
+        </div>
+
+        <div v-if="cartItems.length === 0" class="empty-cart">
+          <p>🛒 Your cart is empty</p>
+        </div>
+
+        <div v-else>
+          <div class="cart-items">
+            <div v-for="item in cartItems" :key="item.id" class="cart-item">
+              <img :src="item.image" :alt="item.name" class="item-image">
+              <div class="item-details">
+                <h4>{{ item.name }}</h4>
+                <p class="item-price">${{ item.price }}</p>
+                <div class="quantity-control">
+                  <button @click="updateQuantity(item.id, item.quantity - 1)">−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button @click="updateQuantity(item.id, item.quantity + 1)">+</button>
+                </div>
+              </div>
+              <button class="remove-btn" @click="removeFromCart(item.id)">🗑️</button>
+            </div>
+          </div>
+
+          <div class="cart-footer">
+            <div class="cart-total">
+              <strong>Total:</strong>
+              <strong>${{ cartTotal.toFixed(2) }}</strong>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+          </div>
+        </div>
+      </div>
+    </transition>
+
+    <!-- Cart Overlay -->
+    <div v-if="isCartOpen" class="cart-overlay" @click="toggleCart"></div>
+  </header>
+</template>
+
+<style scoped>
+.header {
+  background: linear-gradient(135deg, #2a0d45 0%, #3d1a5c 100%);
+  color: white;
+  padding: var(--spacing-md) 0;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+}
+
+.logo {
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 0px;
+  cursor: pointer;
+  transition: transform var(--transition-normal);
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.nav-menu {
+  display: flex;
+  gap: var(--spacing-2xl);
+  flex: 0;
+}
+
+.nav-link {
+  color: white;
+  font-weight: 600;
+  position: relative;
+  transition: color var(--transition-normal);
+  font-size: 0.95rem;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #00d4ff;
+  transition: width var(--transition-normal);
+}
+
+.nav-link:hover {
+  color: #00d4ff;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  max-width: 450px;
+  width: 100%;
+  border: 1px solid #8800ff6c;
+}
+
+.search-bar:focus-within {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #8800ff95;
+  box-shadow: 0 0 20px rgba(132, 0, 255, 0.2);
+}
+
+.category-select {
+  border: none;
+  background: transparent;
+  color: white;
+  width: fit-content;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.85rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.category-select option {
+  background: #2a0d45;
+  color: white;
+}
+
+.search-input {
+  border: none;
+  background: transparent;
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+.search-btn {
+  background: none;
+  border: none;
+  color: #00d4ff;
+  cursor: pointer;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 1rem;
+  transition: transform var(--transition-normal);
+}
+
+.search-btn:hover {
+  transform: scale(1.2);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  flex-shrink: 0;
+}
+
+.auth-link {
+  color: white;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 4px;
+  transition: all var(--transition-normal);
+}
+
+.auth-link:hover {
+  background: #8800ff26;
+  color: #8800ff;
+}
+
+.auth-link.sign-up {
+  background: #8800ff26;
+  border: 1px solid #8800ff4a;
+  padding: var(--spacing-sm) var(--spacing-lg);
+}
+
+.auth-link.sign-up:hover {
+  background: #8800ff41;
+  border-color: #8800ff90;
+}
+
+.cart-btn {
+  background: linear-gradient(135deg, #8800ff41 0%, #3d1a5cbe 100%);
+  border: 1px solid #8800ff4a;
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.cart-btn:hover {
+  background: linear-gradient(135deg, #8800ff88 0%, #3d1a5c 100%);
+  border-color: #8800ff90;
+  transform: translateY(-2px);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: linear-gradient(135deg, #ff006e 0%, #ff3a44 100%);
+  color: white;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(255, 0, 110, 0.4);
+}
+
+.cart-sidebar {
+  position: fixed;
+  right: 0;
+  top: 60px;
+  width: 400px;
+  height: calc(100vh - 60px);
+  background: linear-gradient(135deg, #1a0d2e 0%, #2a1a45 100%);
+  border-left: 1px solid rgba(0, 212, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.5);
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.cart-header h3 {
+  margin: 0;
+  color: white;
+  font-size: 1.3rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform var(--transition-normal);
+}
+
+.close-btn:hover {
+  transform: rotate(90deg);
+}
+
+.empty-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-lg);
+  gap: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item {
+  display: flex;
+  gap: var(--spacing-md);
+  background: rgba(107, 91, 149, 0.1);
+  padding: var(--spacing-md);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+.item-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.item-details {
+  flex: 1;
+  color: white;
+}
+
+.item-details h4 {
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: 0.9rem;
+}
+
+.item-price {
+  color: #00d4ff;
+  font-weight: 600;
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: rgba(255, 255, 255, 0.1);
+  width: fit-content;
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.quantity-control button {
+  background: none;
+  border: none;
+  color: #00d4ff;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-normal);
+}
+
+.quantity-control button:hover {
+  background: rgba(0, 212, 255, 0.2);
+  border-radius: 3px;
+}
+
+.quantity-control span {
+  color: white;
+  min-width: 20px;
+  text-align: center;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform var(--transition-normal);
+  padding: var(--spacing-sm);
+}
+
+.remove-btn:hover {
+  transform: scale(1.2);
+}
+
+.cart-footer {
+  padding: var(--spacing-lg);
+  border-top: 1px solid rgba(0, 212, 255, 0.2);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  margin-bottom: var(--spacing-lg);
+  font-size: 1.1rem;
+}
+
+.checkout-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  color: #1a0d2e;
+  border: none;
+  padding: var(--spacing-md);
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.checkout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+}
+
+.cart-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  animation: fadeIn var(--transition-normal);
+}
+
+.slide-enter-active, .slide-leave-active {
+  transition: all var(--transition-normal);
+}
+
+.slide-enter-from {
+  transform: translateX(100%);
+}
+
+.slide-leave-to {
+  transform: translateX(100%);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-sm);
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: all var(--transition-normal);
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    flex-wrap: wrap;
+    padding: 0 var(--spacing-lg);
+    gap: var(--spacing-lg);
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .header-center {
+    order: 3;
+    width: 100%;
+  }
+
+  .search-bar {
+    max-width: 100%;
+  }
+
+  .header-right {
+    order: 2;
+  }
+
+  .cart-sidebar {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>

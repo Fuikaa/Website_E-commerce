@@ -1,18 +1,20 @@
 <script setup>
-import Header from './components/Header.vue'
+import HeaderV2 from './components/HeaderV2.vue'
 import Hero from './components/Hero.vue'
-import TrustSection from './components/TrustSection.vue'
-import ProductGrid from './components/ProductGrid.vue'
+import OffersBanner from './components/OffersBanner.vue'
+import CategoriesSection from './components/CategoriesSection.vue'
+import ProductGridV2 from './components/ProductGridV2.vue'
 import Testimonials from './components/Testimonials.vue'
 import Footer from './components/Footer.vue'
 </script>
 
 <template>
   <div class="app">
-    <Header />
+    <HeaderV2 />
     <Hero />
-    <TrustSection />
-    <ProductGrid />
+    <OffersBanner />
+    <CategoriesSection />
+    <ProductGridV2 />
     <Testimonials />
     <Footer />
   </div>

@@ -29,6 +29,24 @@ const testimonials = [
     text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam non nisi et elit.',
     rating: 5,
     avatar: '👤'
+  },
+  {
+    name: 'Mr. Something',
+    text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam non nisi et elit.',
+    rating: 5,
+    avatar: '👤'
+  },
+  {
+    name: 'Mr. Something',
+    text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam non nisi et elit.',
+    rating: 5,
+    avatar: '👤'
+  },
+  {
+    name: 'Mr. Something',
+    text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam non nisi et elit.',
+    rating: 5,
+    avatar: '👤'
   }
 ]
 </script>

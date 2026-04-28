@@ -2,20 +2,23 @@
 
 /* ==================== CSS Variables ==================== */
 :root {
-  /* Colors */
-  --primary-dark: #2a0845;
-  --primary-main: #4a1d7f;
-  --primary-light: #7a3fb0;
+  /* Colors - New Modern Theme */
+  --primary-dark: #0f0620;
+  --primary-main: #2a0d45;
+  --primary-light: #3d1a5c;
+  --accent-cyan: #00d4ff;
+  --accent-pink: #ff006e;
+  --accent-purple: #6b5b95;
   --accent-light: #b8a0d4;
   --accent-lighter: #d9c5e8;
   --accent-lightest: #e8d5f2;
   
-  --text-primary: #1a1a1a;
-  --text-secondary: #666666;
-  --text-light: #999999;
-  --bg-light: #f8f9fa;
-  --bg-lighter: #ffffff;
-  --border-color: #e0e0e0;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --text-light: #888888;
+  --bg-light: #1a0d2e;
+  --bg-lighter: #2a1a45;
+  --border-color: rgba(0, 212, 255, 0.2);
   
   /* Typography */
   --font-primary: 'Poppins', sans-serif;
@@ -35,10 +38,10 @@
   --radius-lg: 20px;
   
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
-  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.15);
-  --shadow-accent: 0 8px 32px rgba(74, 29, 127, 0.2);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-accent: 0 8px 32px rgba(0, 212, 255, 0.2);
   
   /* Transitions */
   --transition-fast: 0.2s ease;
