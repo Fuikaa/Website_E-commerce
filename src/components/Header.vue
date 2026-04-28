@@ -60,7 +60,7 @@ const toggleMenu = () => {
 
 <style scoped>
 .header {
-  background: linear-gradient(135deg, #2a0d45 0%, #3d1a5c 100%);
+  background: white;
   color: white;
   padding: var(--spacing-md) 0;
   position: sticky;
