@@ -1,7 +1,9 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { cartItems, isCartOpen, cartCount, cartTotal, removeFromCart, updateQuantity } from '../stores/cart.js'
 
+const router = useRouter()
 const searchQuery = ref('')
 const selectedCategory = ref('All')
 const isMenuOpen = ref(false)
@@ -21,11 +23,11 @@ const toggleCart = () => {
   <header class="header">
     <div class="header-container">
       <div class="logo-section">
-        <h1 class="logo">⚡ VoxStore</h1>
+        <router-link to="/" class="logo">⚡ VoxStore</router-link>
       </div>
 
       <nav class="nav-menu" :class="{ active: isMenuOpen }">
-        <a href="#" class="nav-link">Home</a>
+        <router-link to="/" class="nav-link">Home</router-link>
         <a href="#" class="nav-link">Shop</a>
         <a href="#" class="nav-link">Deals</a>
       </nav>
@@ -48,7 +50,7 @@ const toggleCart = () => {
 
       <div class="header-right">
         <a href="#" class="auth-link">Login</a>
-        <a href="#" class="auth-link sign-up">Sign Up</a>
+        <router-link to="/register" class="auth-link sign-up">Sign Up</router-link>
         <button class="cart-btn" @click="toggleCart">
           🛒
           <span v-if="cartCount > 0" class="cart-badge">{{ cartCount }}</span>
@@ -141,6 +143,8 @@ const toggleCart = () => {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  text-decoration: none;
+  display: block;
 }
 
 .logo:hover {
@@ -602,5 +606,17 @@ const toggleCart = () => {
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* Router link styling */
+router-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.nav-link[href],
+.auth-link[href] {
+  color: inherit;
+  text-decoration: none;
 }
 </style>
