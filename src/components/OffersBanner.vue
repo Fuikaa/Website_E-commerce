@@ -172,10 +172,11 @@ setInterval(() => {
   justify-content: center;
   gap: var(--spacing-md);
   margin-bottom: var(--spacing-xl);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.08);
   padding: var(--spacing-lg);
-  border-radius: 8px;
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 12px;
+  border: 1.5px solid rgba(0, 212, 255, 0.2);
+  backdrop-filter: blur(10px);
 }
 
 .time-unit {
@@ -207,18 +208,21 @@ setInterval(() => {
   background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
   color: #1a0d2e;
   border: none;
-  padding: var(--spacing-md) var(--spacing-xl);
-  border-radius: 6px;
+  padding: 12px var(--spacing-xl);
+  border-radius: 8px;
   font-weight: 700;
   cursor: pointer;
   transition: all var(--transition-normal);
   width: 100%;
   font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.3);
 }
 
 .cta-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(0, 212, 255, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(0, 212, 255, 0.45);
 }
 
 .cta-btn:active {

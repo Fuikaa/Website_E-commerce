@@ -90,9 +90,9 @@ const handleAddToCart = () => {
 
 <style scoped>
 .product-card {
-  background: rgba(76, 34, 130, 0.3);
-  border: 1px solid rgba(184, 160, 212, 0.2);
-  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(76, 34, 130, 0.25) 0%, rgba(107, 91, 149, 0.15) 100%);
+  border: 1.5px solid rgba(0, 212, 255, 0.15);
+  border-radius: 14px;
   overflow: hidden;
   transition: all var(--transition-normal);
   cursor: pointer;
@@ -100,10 +100,10 @@ const handleAddToCart = () => {
 }
 
 .product-card:hover {
-  transform: translateY(-12px);
-  border-color: rgba(0, 212, 255, 0.4);
-  background: rgba(76, 34, 130, 0.5);
-  box-shadow: 0 20px 50px rgba(0, 212, 255, 0.2);
+  transform: translateY(-15px);
+  border-color: rgba(0, 212, 255, 0.35);
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(107, 91, 149, 0.2) 100%);
+  box-shadow: 0 24px 60px rgba(0, 212, 255, 0.25);
 }
 
 .product-image-wrapper {
@@ -235,11 +235,12 @@ const handleAddToCart = () => {
   font-size: 1rem;
   margin-bottom: var(--spacing-sm);
   color: white;
-  height: 2.2em;
+  height: 2.4em;
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  font-weight: 600;
 }
 
 .rating {
@@ -252,7 +253,8 @@ const handleAddToCart = () => {
 
 .stars {
   color: #ffc107;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 6px rgba(255, 193, 7, 0.2);
 }
 
 .review-count {
@@ -283,26 +285,27 @@ const handleAddToCart = () => {
 
 .add-to-cart-btn {
   width: 100%;
-  background: linear-gradient(135deg, #6b5b95 0%, #7a6ba5 100%);
-  color: white;
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  padding: var(--spacing-md);
-  border-radius: 6px;
-  font-weight: 600;
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  color: #1a0d2e;
+  border: none;
+  padding: 10px var(--spacing-md);
+  border-radius: 8px;
+  font-weight: 700;
   cursor: pointer;
   transition: all var(--transition-normal);
   font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 18px rgba(0, 212, 255, 0.25);
 }
 
 .add-to-cart-btn:hover {
-  transform: translateY(-2px);
-  border-color: rgba(0, 212, 255, 0.6);
-  box-shadow: 0 8px 20px rgba(107, 91, 149, 0.4);
-  background: linear-gradient(135deg, #7a6ba5 0%, #8a7bb5 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0, 212, 255, 0.4);
 }
 
 .add-to-cart-btn:active {
-  transform: translateY(0);
+  transform: translateY(-1px);
 }
 
 .added-notification {

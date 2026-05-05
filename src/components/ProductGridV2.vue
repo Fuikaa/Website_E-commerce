@@ -148,12 +148,29 @@ const filteredProducts = () => {
 .products-section {
   padding: var(--spacing-2xl) 0;
   background: linear-gradient(135deg, #1a0d2e 0%, #2a1a45 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.products-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(107, 91, 149, 0.05) 0%, transparent 50%);
+  pointer-events: none;
 }
 
 .section-container {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 var(--spacing-xl);
+  position: relative;
+  z-index: 1;
 }
 
 .section-header {
@@ -162,9 +179,11 @@ const filteredProducts = () => {
 }
 
 .section-header h2 {
-  font-size: 2.2rem;
+  font-size: 2.4rem;
   margin-bottom: var(--spacing-md);
   color: white;
+  font-weight: 900;
+  letter-spacing: -0.5px;
 }
 
 .section-header p {
@@ -174,9 +193,10 @@ const filteredProducts = () => {
 }
 
 .subtitle-text {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.65);
   margin-top: var(--spacing-md);
+  font-weight: 300;
 }
 
 .category-filters {
@@ -188,21 +208,25 @@ const filteredProducts = () => {
 }
 
 .category-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(0, 212, 255, 0.2);
   color: white;
-  padding: var(--spacing-sm) var(--spacing-lg);
-  border-radius: 6px;
+  padding: 9px 20px;
+  border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
   transition: all var(--transition-normal);
   font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(10px);
 }
 
 .category-btn:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 212, 255, 0.6);
-  background: rgba(0, 212, 255, 0.1);
+  border-color: rgba(0, 212, 255, 0.4);
+  background: rgba(0, 212, 255, 0.12);
+  box-shadow: 0 6px 16px rgba(0, 212, 255, 0.15);
 }
 
 .category-btn.active {
@@ -210,6 +234,7 @@ const filteredProducts = () => {
   color: #1a0d2e;
   border-color: transparent;
   font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.35);
 }
 
 .products-grid {
@@ -229,12 +254,16 @@ const filteredProducts = () => {
 }
 
 @media (max-width: 768px) {
+  .products-section {
+    padding: var(--spacing-xl) 0;
+  }
+
   .section-header h2 {
-    font-size: 1.6rem;
+    font-size: 1.8rem;
   }
 
   .products-grid {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: var(--spacing-lg);
   }
 
@@ -243,7 +272,7 @@ const filteredProducts = () => {
   }
 
   .category-btn {
-    padding: var(--spacing-sm) var(--spacing-md);
+    padding: 8px 16px;
     font-size: 0.8rem;
   }
 }

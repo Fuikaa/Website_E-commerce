@@ -109,13 +109,15 @@ const toggleCart = () => {
 
 <style scoped>
 .header {
-  background: linear-gradient(135deg, #2a0d45 0%, #3d1a5c 100%);
+  background: linear-gradient(135deg, #1f0835 0%, #2d1145 100%);
   color: white;
   padding: var(--spacing-md) 0;
   position: sticky;
   top: 0;
   z-index: 999;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  backdrop-filter: blur(10px);
 }
 
 .header-container {
@@ -132,13 +134,18 @@ const toggleCart = () => {
   font-size: 1.5rem;
   margin: 0;
   font-weight: 800;
-  letter-spacing: 0px;
+  letter-spacing: 1px;
   cursor: pointer;
-  transition: transform var(--transition-normal);
+  transition: all var(--transition-normal);
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .logo:hover {
-  transform: scale(1.05);
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.5));
 }
 
 .nav-menu {
@@ -148,26 +155,29 @@ const toggleCart = () => {
 }
 
 .nav-link {
-  color: white;
+  color: rgba(255, 255, 255, 0.85);
   font-weight: 600;
   position: relative;
-  transition: color var(--transition-normal);
+  transition: all var(--transition-normal);
   font-size: 0.95rem;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 4px;
 }
 
 .nav-link::after {
   content: '';
   position: absolute;
-  bottom: -5px;
+  bottom: 0;
   left: 0;
   width: 0;
   height: 2px;
-  background: #00d4ff;
+  background: linear-gradient(90deg, #00d4ff, #0099ff);
   transition: width var(--transition-normal);
 }
 
 .nav-link:hover {
   color: #00d4ff;
+  background: rgba(0, 212, 255, 0.1);
 }
 
 .nav-link:hover::after {
@@ -183,34 +193,44 @@ const toggleCart = () => {
 .search-bar {
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
   overflow: hidden;
   transition: all var(--transition-normal);
   max-width: 450px;
   width: 100%;
-  border: 1px solid #8800ff6c;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  backdrop-filter: blur(10px);
 }
 
 .search-bar:focus-within {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: #8800ff95;
-  box-shadow: 0 0 20px rgba(132, 0, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.25);
 }
 
 .category-select {
-  border: none;
-  background: transparent;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
   color: white;
   width: fit-content;
   padding: var(--spacing-sm) var(--spacing-md);
   font-size: 0.85rem;
+  font-weight: 500;
   cursor: pointer;
   outline: none;
+  border-radius: 6px;
+  transition: all var(--transition-normal);
+  backdrop-filter: blur(10px);
+}
+
+.category-select:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .category-select option {
-  background: #2a0d45;
+  background: #1f0835;
   color: white;
 }
 
@@ -253,36 +273,39 @@ const toggleCart = () => {
 }
 
 .auth-link {
-  color: white;
-  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
   font-size: 0.9rem;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: 4px;
+  padding: 8px 16px;
+  border-radius: 6px;
   transition: all var(--transition-normal);
+  border: 1px solid transparent;
 }
 
 .auth-link:hover {
-  background: #8800ff26;
-  color: #8800ff;
+  background: rgba(0, 212, 255, 0.1);
+  color: #00d4ff;
+  border-color: rgba(0, 212, 255, 0.2);
 }
 
 .auth-link.sign-up {
-  background: #8800ff26;
-  border: 1px solid #8800ff4a;
-  padding: var(--spacing-sm) var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(0, 212, 255, 0.05) 100%);
+  border: 1.5px solid rgba(0, 212, 255, 0.3);
+  padding: 8px 20px;
 }
 
 .auth-link.sign-up:hover {
-  background: #8800ff41;
-  border-color: #8800ff90;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.3) 0%, rgba(0, 212, 255, 0.1) 100%);
+  border-color: rgba(0, 212, 255, 0.5);
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2);
 }
 
 .cart-btn {
-  background: linear-gradient(135deg, #8800ff41 0%, #3d1a5cbe 100%);
-  border: 1px solid #8800ff4a;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 212, 255, 0.05) 100%);
+  border: 1.5px solid rgba(0, 212, 255, 0.25);
   color: white;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 1rem;
   position: relative;
@@ -290,9 +313,10 @@ const toggleCart = () => {
 }
 
 .cart-btn:hover {
-  background: linear-gradient(135deg, #8800ff88 0%, #3d1a5c 100%);
-  border-color: #8800ff90;
-  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.25) 0%, rgba(0, 212, 255, 0.08) 100%);
+  border-color: rgba(0, 212, 255, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.25);
 }
 
 .cart-badge {
@@ -331,7 +355,8 @@ const toggleCart = () => {
   justify-content: space-between;
   align-items: center;
   padding: var(--spacing-lg);
-  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+  border-bottom: 1.5px solid rgba(0, 212, 255, 0.15);
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, transparent 100%);
 }
 
 .cart-header h3 {
@@ -374,17 +399,24 @@ const toggleCart = () => {
 .cart-item {
   display: flex;
   gap: var(--spacing-md);
-  background: rgba(107, 91, 149, 0.1);
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.08) 0%, rgba(0, 212, 255, 0.02) 100%);
   padding: var(--spacing-md);
-  border-radius: 8px;
-  border: 1px solid rgba(0, 212, 255, 0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  transition: all var(--transition-normal);
+}
+
+.cart-item:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.12) 0%, rgba(0, 212, 255, 0.04) 100%);
+  border-color: rgba(0, 212, 255, 0.25);
 }
 
 .item-image {
   width: 60px;
   height: 60px;
-  border-radius: 6px;
+  border-radius: 8px;
   object-fit: cover;
+  border: 1px solid rgba(0, 212, 255, 0.1);
 }
 
 .item-details {
@@ -469,16 +501,23 @@ const toggleCart = () => {
   background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
   color: #1a0d2e;
   border: none;
-  padding: var(--spacing-md);
-  border-radius: 6px;
+  padding: 12px var(--spacing-md);
+  border-radius: 8px;
   font-weight: 700;
+  font-size: 0.95rem;
   cursor: pointer;
   transition: all var(--transition-normal);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .checkout-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 212, 255, 0.5);
+}
+
+.checkout-btn:active {
+  transform: translateY(-1px);
 }
 
 .cart-overlay {

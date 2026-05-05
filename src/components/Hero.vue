@@ -9,21 +9,21 @@
         <p class="hero-subtitle">Lorem ipsum dolor sit amet consectetur. Tincidunt venenatis vitrius. Vestibulum tincidunt sed sollicitudin. Vivae maecenas ultricies sed venenatis. Vitae maecenas ultricies sed suspendisse.</p>
         <button class="cta-button">GO TO SHOP</button>
       </div>
-      <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=600&fit=crop" alt="Gaming Mouse">
-      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
 .hero {
-  background: linear-gradient(135deg, #1a0d2e 0%, #2a1a45 100%);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0) 100%), url('../assets/hero.png') center/cover no-repeat;
   padding: var(--spacing-2xl) 0;
-  min-height: 500px;
+  min-height: 700px;
   display: flex;
   align-items: center;
   overflow: hidden;
+  position: relative;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
 }
 
 .hero-container {
@@ -31,14 +31,18 @@
   margin: 0 auto;
   padding: 0 var(--spacing-xl);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--spacing-2xl);
   align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-content {
   color: white;
   animation: slideUp 0.8s ease-out;
+  max-width: 550px;
 }
 
 @keyframes slideUp {
@@ -56,83 +60,62 @@
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.8);
   margin-bottom: var(--spacing-lg);
+  background: rgba(107, 91, 149, 0.3);
+  padding: 6px 16px;
+  border-radius: 4px;
+  backdrop-filter: blur(10px);
 }
 
 .hero-title {
-  font-size: 2.8rem;
-  font-weight: 800;
+  font-size: 3.2rem;
+  font-weight: 900;
   margin-bottom: var(--spacing-lg);
-  letter-spacing: -1px;
-  line-height: 1.2;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .hero-subtitle {
-  font-size: 0.95rem;
+  font-size: 1rem;
   margin-bottom: var(--spacing-2xl);
-  opacity: 0.9;
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.7;
+  opacity: 0.95;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.8;
+  font-weight: 300;
 }
 
 .cta-button {
   background: #6b5b95;
   color: white;
   border: none;
-  padding: var(--spacing-md) var(--spacing-2xl);
-  font-size: 0.9rem;
+  padding: 14px 40px;
+  font-size: 0.95rem;
   font-weight: 700;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: all var(--transition-normal);
-  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(107, 91, 149, 0.3);
 }
 
 .cta-button:hover {
-  background: #7a6ba5;
-  transform: translateY(-3px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  background: #8a7aa8;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(107, 91, 149, 0.5);
 }
 
 .cta-button:active {
-  transform: translateY(-1px);
-}
-
-.hero-image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: slideInRight 0.8s ease-out;
-}
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.hero-image img {
-  max-width: 100%;
-  height: auto;
-  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.4));
-  border-radius: 20px;
+  transform: translateY(-2px);
 }
 
 @media (max-width: 1024px) {
   .hero-container {
     grid-template-columns: 1fr;
-  }
-
-  .hero-image {
-    order: -1;
   }
 
   .hero-title {
@@ -142,7 +125,7 @@
 
 @media (max-width: 768px) {
   .hero {
-    min-height: 350px;
+    min-height: 450px;
     padding: var(--spacing-xl) 0;
   }
 

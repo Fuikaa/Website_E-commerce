@@ -101,9 +101,11 @@ const categories = [
 }
 
 .section-header h2 {
-  font-size: 2.2rem;
+  font-size: 2.4rem;
   margin-bottom: var(--spacing-md);
   color: white;
+  font-weight: 900;
+  letter-spacing: -0.5px;
 }
 
 .section-header p {

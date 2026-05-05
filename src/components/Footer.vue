@@ -5,7 +5,7 @@
     <div class="footer-container">
       <div class="footer-grid">
         <div class="footer-section">
-          <h4>About LuxeShop</h4>
+          <h4>About VoxShop</h4>
           <p>Your destination for premium products and exceptional quality. We're committed to bringing you the best selection of luxury items.</p>
           <div class="social-links">
             <a href="#" class="social-icon">f</a>
@@ -46,7 +46,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 LuxeShop. All rights reserved.</p>
+        <p>&copy; 2026 VoxShop. All rights reserved.</p>
         <div class="footer-legal">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Service</a>
