@@ -5,12 +5,9 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 const formData = ref({
-  firstName: '',
-  lastName: '',
+  username: '',
   email: '',
-  password: '',
-  confirmPassword: '',
-  agreeToTerms: false
+  password: ''
 })
 
 const errors = ref({})
@@ -19,12 +16,8 @@ const isSubmitting = ref(false)
 const validateForm = () => {
   errors.value = {}
 
-  if (!formData.value.firstName.trim()) {
-    errors.value.firstName = 'First name is required'
-  }
-
-  if (!formData.value.lastName.trim()) {
-    errors.value.lastName = 'Last name is required'
+  if (!formData.value.username.trim()) {
+    errors.value.username = 'Username is required'
   }
 
   if (!formData.value.email.trim()) {
@@ -37,14 +30,6 @@ const validateForm = () => {
     errors.value.password = 'Password is required'
   } else if (formData.value.password.length < 6) {
     errors.value.password = 'Password must be at least 6 characters'
-  }
-
-  if (formData.value.password !== formData.value.confirmPassword) {
-    errors.value.confirmPassword = 'Passwords do not match'
-  }
-
-  if (!formData.value.agreeToTerms) {
-    errors.value.agreeToTerms = 'You must agree to the terms and conditions'
   }
 
   return Object.keys(errors.value).length === 0
@@ -79,34 +64,18 @@ const handleSubmit = async () => {
       <p class="subtitle">Join VoxStore and start shopping today</p>
 
       <form @submit.prevent="handleSubmit" class="register-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="firstName">First Name</label>
-            <input
-              id="firstName"
-              v-model="formData.firstName"
-              type="text"
-              placeholder="John"
-              :class="{ 'input-error': errors.firstName }"
-            />
-            <span v-if="errors.firstName" class="error-message">
-              {{ errors.firstName }}
-            </span>
-          </div>
-
-          <div class="form-group">
-            <label for="lastName">Last Name</label>
-            <input
-              id="lastName"
-              v-model="formData.lastName"
-              type="text"
-              placeholder="Doe"
-              :class="{ 'input-error': errors.lastName }"
-            />
-            <span v-if="errors.lastName" class="error-message">
-              {{ errors.lastName }}
-            </span>
-          </div>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            v-model="formData.username"
+            type="text"
+            placeholder="johndoe"
+            :class="{ 'input-error': errors.username }"
+          />
+          <span v-if="errors.username" class="error-message">
+            {{ errors.username }}
+          </span>
         </div>
 
         <div class="form-group">
@@ -134,35 +103,6 @@ const handleSubmit = async () => {
           />
           <span v-if="errors.password" class="error-message">
             {{ errors.password }}
-          </span>
-        </div>
-
-        <div class="form-group">
-          <label for="confirmPassword">Confirm Password</label>
-          <input
-            id="confirmPassword"
-            v-model="formData.confirmPassword"
-            type="password"
-            placeholder="Confirm your password"
-            :class="{ 'input-error': errors.confirmPassword }"
-          />
-          <span v-if="errors.confirmPassword" class="error-message">
-            {{ errors.confirmPassword }}
-          </span>
-        </div>
-
-        <div class="form-group checkbox">
-          <input
-            id="terms"
-            v-model="formData.agreeToTerms"
-            type="checkbox"
-            :class="{ 'input-error': errors.agreeToTerms }"
-          />
-          <label for="terms">
-            I agree to the Terms and Conditions
-          </label>
-          <span v-if="errors.agreeToTerms" class="error-message">
-            {{ errors.agreeToTerms }}
           </span>
         </div>
 
